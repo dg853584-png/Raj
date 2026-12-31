@@ -4,284 +4,499 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apna Event - Event Booking</title>
-
+<meta name="theme-color" content="#241344">
+<title>Apna Event | आपके गाँव का Event Partner</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f8f6fc;
-  color: #241638;
+:root {
+  --navy:#241344;
+  --purple:#7138b8;
+  --violet:#9155d7;
+  --gold:#f4b942;
+  --bg:#faf8fd;
+  --ink:#211b30;
+  --muted:#777184;
+  --white:#fff;
+  --line:#eee9f4;
+  --shadow:0 12px 35px rgba(44,24,75,.08);
 }
-
-.header {
-  background: linear-gradient(135deg,#32105e,#7729a5);
-  color: white;
-  padding: 25px 20px 30px;
-  border-radius: 0 0 28px 28px;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Hind',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
 }
-
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.topbar{
+  background:var(--navy);
+  color:white;
+  padding:13px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
 }
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
+.brand{
+  font-family:'Outfit',sans-serif;
+  font-size:25px;
+  font-weight:800;
+  letter-spacing:-1px;
 }
-
-.logo span {
-  color: #ffd36a;
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:24px;align-items:center;font-size:14px}
+.navlinks a{color:#e9e2f4}
+.navlinks a:hover{color:var(--gold)}
+.nav-btn{
+  background:var(--gold);
+  color:#241344;
+  padding:9px 17px;
+  border:0;
+  border-radius:10px;
+  font-weight:700;
 }
-
-.location {
-  margin-top: 22px;
-  font-size: 14px;
-  color: #eadcf8;
+.hero{
+  background:linear-gradient(120deg,#241344,#51217e 58%,#813ca9);
+  color:white;
+  padding:65px 7% 58px;
+  border-radius:0 0 35px 35px;
+  position:relative;
+  overflow:hidden;
 }
-
-.header h2 {
-  margin-top: 17px;
-  font-size: 25px;
-  line-height: 1.4;
+.hero:after{
+  content:"";
+  position:absolute;
+  width:300px;height:300px;
+  right:-90px;top:-100px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  box-shadow:0 0 0 40px #ffffff08,0 0 0 80px #ffffff06;
 }
-
-.header p {
-  margin-top: 7px;
-  color: #e7d9f3;
-  font-size: 14px;
+.hero-content{max-width:760px;position:relative;z-index:1}
+.eyebrow{
+  color:#f6ca72;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
 }
-
-.search {
-  width: 100%;
-  margin-top: 20px;
-  padding: 15px;
-  border: none;
-  outline: none;
-  border-radius: 13px;
-  font-size: 15px;
+.hero h1{
+  font-family:'Outfit','Hind',sans-serif;
+  font-size:clamp(34px,5vw,55px);
+  line-height:1.2;
+  margin:17px 0;
+  font-weight:800;
 }
-
-.container {
-  padding: 22px 17px;
+.hero h1 span{color:#ffd16a}
+.hero p{font-size:17px;color:#e6dced;line-height:1.7}
+.searchbox{
+  display:flex;
+  background:white;
+  border-radius:15px;
+  padding:8px;
+  margin-top:28px;
+  max-width:680px;
+  box-shadow:0 12px 30px #16092c30;
+  gap:8px;
 }
-
-.section-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
+.searchbox input{
+  flex:1;min-width:0;
+  border:0;outline:0;
+  padding:12px;
+  color:#251c35;
+  font-size:15px;
 }
-
-.section-title h3 {
-  font-size: 19px;
+.searchbox button,.primary{
+  border:0;
+  background:var(--gold);
+  color:#261638;
+  font-weight:700;
+  padding:12px 22px;
+  border-radius:11px;
 }
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 12px;
+.location-line{margin-top:18px;font-size:14px;color:#eee3fa}
+.container{width:min(1120px,90%);margin:auto}
+.section{padding:48px 0}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:15px;margin-bottom:22px;
 }
-
-.category {
-  background: white;
-  padding: 17px 5px;
-  border-radius: 17px;
-  text-align: center;
-  box-shadow: 0 3px 12px #32105e0d;
-  cursor: pointer;
-  border: 1px solid #eee8f5;
+.section-head h2{font-size:25px;font-weight:700}
+.section-head p{color:var(--muted);font-size:14px}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
 }
-
-.category .emoji {
-  font-size: 31px;
+.category{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px 12px;
+  text-align:center;
+  transition:.2s;
+  box-shadow:var(--shadow);
 }
-
-.category h4 {
-  margin-top: 9px;
-  font-size: 13px;
+.category:hover{
+  transform:translateY(-4px);
+  border-color:#cdb6e9;
 }
-
-.tagline {
-  background: linear-gradient(110deg,#5a2085,#a44bba);
-  color: white;
-  padding: 22px;
-  border-radius: 19px;
-  margin: 25px 0;
+.category .emoji{font-size:35px;margin-bottom:9px}
+.category h3{font-size:16px}
+.category p{font-size:12px;color:var(--muted);margin-top:3px}
+.category.active{border:2px solid var(--purple);background:#f5effd}
+.providers{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
 }
-
-.tagline h3 {
-  font-size: 19px;
+.provider{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:19px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:13px;
 }
-
-.tagline p {
-  font-size: 13px;
-  margin-top: 8px;
-  color: #f1e5fa;
+.provider-top{display:flex;align-items:center;gap:13px}
+.provider-icon{
+  width:60px;height:60px;
+  border-radius:16px;
+  display:grid;place-items:center;
+  font-size:30px;background:#f2eafa;
 }
-
-.providers {
-  display: grid;
-  gap: 14px;
+.provider-info{flex:1}
+.provider h3{font-size:17px}
+.provider .type{font-size:12px;color:var(--muted)}
+.provider .rating{font-size:13px;color:#92641b;margin-top:3px}
+.provider-bottom{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:8px;
+  border-top:1px solid var(--line);padding-top:13px;
 }
-
-.provider {
-  background: white;
-  padding: 16px;
-  border-radius: 17px;
-  border: 1px solid #eee8f5;
-  display: flex;
-  align-items: center;
-  gap: 13px;
+.price{font-weight:700;color:var(--purple);font-size:14px}
+.book{
+  background:var(--purple);
+  color:white;border:0;
+  padding:9px 17px;border-radius:10px;
+  font-weight:600;
 }
-
-.provider-icon {
-  width: 65px;
-  height: 65px;
-  background: #f1e7fa;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  font-size: 34px;
+.book:hover{background:var(--navy)}
+.empty{
+  grid-column:1/-1;text-align:center;
+  padding:35px;background:white;border-radius:15px;color:var(--muted);
 }
-
-.provider-info {
-  flex: 1;
+.promo{
+  background:linear-gradient(110deg,#2d174c,#8545b1);
+  color:white;padding:30px;
+  border-radius:22px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;
 }
-
-.provider-info h4 {
-  font-size: 15px;
+.promo h2{font-size:23px;margin-bottom:6px}
+.promo p{color:#eadcf5;font-size:14px}
+.promo button{
+  background:var(--gold);border:0;
+  border-radius:11px;padding:12px 18px;
+  font-weight:700;white-space:nowrap;
 }
-
-.provider-info p {
-  font-size: 12px;
-  color: #777;
-  margin-top: 5px;
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.how-card{
+  background:white;border:1px solid var(--line);
+  border-radius:17px;padding:23px;
 }
-
-.book {
-  background: #64268d;
-  color: white;
-  border: none;
-  padding: 10px 13px;
-  border-radius: 9px;
-  font-size: 12px;
+.how-card .number{
+  width:38px;height:38px;border-radius:12px;
+  background:#f0e7fb;color:var(--purple);
+  display:grid;place-items:center;font-weight:800;
+  margin-bottom:14px;
 }
-
-.footer {
-  text-align: center;
-  padding: 25px;
-  color: #777;
-  font-size: 12px;
+.how-card h3{font-size:17px;margin-bottom:5px}
+.how-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.vendor-section{
+  background:white;border:1px solid var(--line);
+  border-radius:23px;padding:30px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
 }
-
+.vendor-section h2{font-size:24px}
+.vendor-section p{color:var(--muted);font-size:14px;margin-top:6px}
+footer{
+  background:#201237;color:#e9e0f3;
+  padding:32px 6%;margin-top:50px;
+}
+.footer-inner{
+  max-width:1120px;margin:auto;
+  display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+}
+footer p{font-size:13px;color:#bfb0d0;margin-top:8px}
+footer .brand{color:white}
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#160d25b8;z-index:10;
+  align-items:center;justify-content:center;
+  padding:15px;overflow:auto;
+}
+.modal.show{display:flex}
+.modal-card{
+  background:white;width:min(480px,100%);
+  max-height:90vh;overflow:auto;
+  border-radius:20px;padding:25px;
+  box-shadow:0 25px 80px #0004;
+}
+.modal-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:17px;
+}
+.modal-head h2{font-size:21px}
+.close{
+  border:0;background:#f1edf5;
+  border-radius:50%;width:35px;height:35px;
+  font-size:20px;
+}
+.form-group{margin-bottom:13px}
+.form-group label{
+  display:block;font-size:13px;
+  font-weight:600;margin-bottom:5px;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:12px;
+  border:1px solid #e6dfed;border-radius:10px;
+  outline:0;background:#fff;color:var(--ink);
+}
+.form-group input:focus,.form-group select:focus,
+.form-group textarea:focus{border-color:var(--purple)}
+.submit-btn{
+  width:100%;padding:13px;
+  background:var(--purple);color:white;
+  border:0;border-radius:11px;font-weight:700;
+}
+.note{font-size:11px;color:var(--muted);margin-top:10px}
+.toast{
+  display:none;position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%);
+  background:#241344;color:white;
+  padding:13px 20px;border-radius:12px;
+  z-index:20;box-shadow:var(--shadow);
+  width:max-content;max-width:90%;
+}
+@media(max-width:760px){
+  .navlinks a:not(.nav-btn){display:none}
+  .hero{padding:48px 6% 42px}
+  .categories{grid-template-columns:repeat(2,1fr)}
+  .providers{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr}
+  .promo,.vendor-section{align-items:flex-start;flex-direction:column}
+  .section{padding:35px 0}
+  .section-head h2{font-size:21px}
+}
 </style>
 </head>
-
 <body>
 
-<header class="header">
-
-  <div class="top">
-    <div class="logo">🎉 Apna <span>Event</span></div>
-    <div>🔔</div>
-  </div>
-
-  <div class="location">📍 Apna Gaon, Uttar Pradesh</div>
-
-  <h2>आपका हर Event,<br>अब होगा शानदार!</h2>
-
-  <p>अपने गाँव में ही बुक करें बेहतरीन सर्विस।</p>
-
-  <input
-    class="search"
-    id="search"
-    type="search"
-    placeholder="🔍 DJ, Tent, Mehndi खोजें..."
-    oninput="searchServices()"
-  >
-
+<header class="topbar">
+  <a class="brand" href="#">🎉 Apna <span>Event</span></a>
+  <nav class="navlinks">
+    <a href="#services">Services</a>
+    <a href="#how">कैसे काम करता है</a>
+    <a href="#vendor">Partner बनें</a>
+    <button class="nav-btn" onclick="openVendor()">Vendor Join करें</button>
+  </nav>
 </header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">आपके अपने गाँव का Event Partner</div>
+    <h1>आपका हर Event,<br><span>अब होगा शानदार!</span></h1>
+    <p>DJ, Tent, Decoration और Mehndi की बेहतरीन सेवाएँ अपने आसपास खोजें और आसानी से Booking करें।</p>
+    <div class="searchbox">
+      <input id="searchInput" placeholder="DJ, Tent, Mehndi या गाँव खोजें..." oninput="filterProviders()">
+      <button onclick="filterProviders()">खोजें →</button>
+    </div>
+    <div class="location-line">📍 अपने आसपास के गाँवों की Services खोजें</div>
+  </div>
+</section>
 
 <main class="container">
 
-  <div class="section-title">
-    <h3>हमारी Services</h3>
-    <span>सभी देखें →</span>
+<section class="section" id="services">
+  <div class="section-head">
+    <div>
+      <h2>अपनी Service चुनें</h2>
+      <p>आपके कार्यक्रम के लिए सही सेवा, एक ही जगह</p>
+    </div>
   </div>
-
   <div class="categories">
-
-    <div class="category" onclick="choose('DJ')">
-      <div class="emoji">🎧</div>
-      <h4>DJ Booking</h4>
-    </div>
-
-    <div class="category" onclick="choose('Tent')">
-      <div class="emoji">⛺</div>
-      <h4>Tent House</h4>
-    </div>
-
-    <div class="category" onclick="choose('Mehndi')">
-      <div class="emoji">🌿</div>
-      <h4>Mehndi</h4>
-    </div>
-
+    <button class="category active" onclick="chooseCategory('All',this)">
+      <div class="emoji">✨</div><h3>सभी Services</h3><p>सभी विकल्प देखें</p>
+    </button>
+    <button class="category" onclick="chooseCategory('DJ',this)">
+      <div class="emoji">🎧</div><h3>DJ Booking</h3><p>Music और Sound</p>
+    </button>
+    <button class="category" onclick="chooseCategory('Tent',this)">
+      <div class="emoji">⛺</div><h3>Tent House</h3><p>Tent और Decoration</p>
+    </button>
+    <button class="category" onclick="chooseCategory('Mehndi',this)">
+      <div class="emoji">🌿</div><h3>Mehndi Artist</h3><p>घर पर Mehndi Service</p>
+    </button>
   </div>
+</section>
 
-  <div class="tagline">
-    <h3>आपका कार्यक्रम, हमारी जिम्मेदारी ❤️</h3>
-    <p>अपने आसपास के भरोसेमंद Service Providers खोजें और आसानी से Booking करें।</p>
+<section class="section" style="padding-top:5px">
+  <div class="promo">
+    <div>
+      <h2>आपका कार्यक्रम, हमारी जिम्मेदारी ❤️</h2>
+      <p>अपने आसपास के Service Providers खोजें और Booking Request भेजें।</p>
+    </div>
+    <button onclick="document.getElementById('providers').scrollIntoView({behavior:'smooth'})">Services देखें →</button>
   </div>
+</section>
 
-  <div class="section-title">
-    <h3>लोकप्रिय Services</h3>
+<section class="section" style="padding-top:10px">
+  <div class="section-head">
+    <div>
+      <h2>लोकप्रिय Service Providers</h2>
+      <p>शुरुआत के लिए कुछ Demo Listings</p>
+    </div>
+    <span style="font-size:12px;color:#777">Demo Profiles</span>
   </div>
-
   <div class="providers" id="providers">
-
-    <div class="provider" data-name="DJ Sound">
-      <div class="provider-icon">🎧</div>
-      <div class="provider-info">
-        <h4>DJ Sound Service</h4>
-        <p>⭐ 4.8 | DJ और Sound</p>
+    <article class="provider" data-category="DJ" data-search="dj sound music">
+      <div class="provider-top">
+        <div class="provider-icon">🎧</div>
+        <div class="provider-info">
+          <h3>Royal DJ Sound</h3>
+          <div class="type">DJ और Sound Service</div>
+          <div class="rating">★ Demo Listing</div>
+        </div>
       </div>
-      <button class="book" onclick="book('DJ Sound')">Book</button>
-    </div>
-
-    <div class="provider" data-name="Tent House">
-      <div class="provider-icon">⛺</div>
-      <div class="provider-info">
-        <h4>Royal Tent House</h4>
-        <p>⭐ 4.7 | Tent और Decoration</p>
+      <div class="provider-bottom">
+        <span class="price">रेट पूछें</span>
+        <button class="book" onclick="openBooking('Royal DJ Sound','DJ')">Booking करें</button>
       </div>
-      <button class="book" onclick="book('Tent House')">Book</button>
-    </div>
-
-    <div class="provider" data-name="Mehndi Artist">
-      <div class="provider-icon">🌿</div>
-      <div class="provider-info">
-        <h4>Mehndi Artist</h4>
-        <p>⭐ 4.9 | Bridal Mehndi</p>
+    </article>
+    <article class="provider" data-category="Tent" data-search="tent house decoration">
+      <div class="provider-top">
+        <div class="provider-icon">⛺</div>
+        <div class="provider-info">
+          <h3>Royal Tent House</h3>
+          <div class="type">Tent और Decoration</div>
+          <div class="rating">★ Demo Listing</div>
+        </div>
       </div>
-      <button class="book" onclick="book('Mehndi Artist')">Book</button>
-    </div>
-
+      <div class="provider-bottom">
+        <span class="price">रेट पूछें</span>
+        <button class="book" onclick="openBooking('Royal Tent House','Tent')">Booking करें</button>
+      </div>
+    </article>
+    <article class="provider" data-category="Mehndi" data-search="mehndi bridal artist">
+      <div class="provider-top">
+        <div class="provider-icon">🌿</div>
+        <div class="provider-info">
+          <h3>Bridal Mehndi Artist</h3>
+          <div class="type">Bridal और Party Mehndi</div>
+          <div class="rating">★ Demo Listing</div>
+        </div>
+      </div>
+      <div class="provider-bottom">
+        <span class="price">रेट पूछें</span>
+        <button class="book" onclick="openBooking('Bridal Mehndi Artist','Mehndi')">Booking करें</button>
+      </div>
+    </article>
   </div>
+</section>
+
+<section class="section" id="how">
+  <div class="section-head">
+    <div>
+      <h2>Booking कैसे करें?</h2>
+      <p>सिर्फ तीन आसान Steps</p>
+    </div>
+  </div>
+  <div class="how-grid">
+    <div class="how-card"><div class="number">01</div><h3>Service चुनें</h3><p>DJ, Tent या Mehndi में से अपनी जरूरत की Service चुनें।</p></div>
+    <div class="how-card"><div class="number">02</div><h3>Booking Request भेजें</h3><p>अपना नाम, गाँव, तारीख और कार्यक्रम की जानकारी भरें।</p></div>
+    <div class="how-card"><div class="number">03</div><h3>Provider से बात करें</h3><p>Provider उपलब्धता और कीमत की पुष्टि करके आपसे संपर्क करेगा।</p></div>
+  </div>
+</section>
+
+<section class="section" id="vendor">
+  <div class="vendor-section">
+    <div>
+      <h2>क्या आप Service Provider हैं?</h2>
+      <p>अपने DJ, Tent या Mehndi Business को Apna Event से जोड़ें।</p>
+    </div>
+    <button class="primary" onclick="openVendor()">मुफ्त Registration करें →</button>
+  </div>
+</section>
 
 </main>
 
-<footer class="footer">
-  © 2026 Apna Event ❤️<br><br>
-  आपके गाँव का अपना Event Booking Platform
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="brand">🎉 Apna <span>Event</span></div>
+      <p>आपके गाँव का अपना Event Booking Platform।</p>
+    </div>
+    <div>
+      <strong>हमारी Services</strong>
+      <p>DJ • Tent • Decoration • Mehndi</p>
+      <p>© 2026 Apna Event. Demo Website.</p>
+    </div>
+  </div>
 </footer>
+
+<div class="modal" id="bookingModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Booking Request</h2>
+      <button class="close" onclick="closeModal('bookingModal')">×</button>
+    </div>
+    <form id="bookingForm">
+      <input type="hidden" id="bookingProvider">
+      <input type="hidden" id="bookingService">
+      <div class="form-group"><label>आपका नाम</label><input id="customerName" required placeholder="पूरा नाम"></div>
+      <div class="form-group"><label>मोबाइल नंबर</label><input id="customerMobile" required inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर"></div>
+      <div class="form-group"><label>गाँव</label><input id="customerVillage" required placeholder="अपने गाँव का नाम"></div>
+      <div class="form-group"><label>कार्यक्रम की तारीख</label><input id="eventDate" type="date" required></div>
+      <div class="form-group"><label>कार्यक्रम की जगह / पता</label><input id="eventAddress" required placeholder="कार्यक्रम कहाँ होगा?"></div>
+      <div class="form-group"><label>अतिरिक्त जानकारी</label><textarea id="eventNotes" rows="2" placeholder="जरूरत और समय की जानकारी"></textarea></div>
+      <button class="submit-btn" type="submit">Booking Request भेजें</button>
+      <p class="note">यह अभी Demo है। Request इसी Browser में सेव होगी, Provider को अभी नहीं भेजी जाएगी।</p>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="vendorModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Provider Registration</h2>
+      <button class="close" onclick="closeModal('vendorModal')">×</button>
+    </div>
+    <form id="vendorForm">
+      <div class="form-group"><label>Business / आपका नाम</label><input id="vendorName" required placeholder="नाम लिखें"></div>
+      <div class="form-group"><label>मोबाइल नंबर</label><input id="vendorMobile" required inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर"></div>
+      <div class="form-group"><label>गाँव</label><input id="vendorVillage" required placeholder="आपका गाँव"></div>
+      <div class="form-group"><label>Service</label>
+        <select id="vendorService" required>
+          <option value="">Service चुनें</option>
+          <option>DJ</option><option>Tent</option><option>Mehndi</option><option>Decoration</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Starting Price (₹)</label><input id="vendorPrice" type="number" min="0" required placeholder="उदाहरण: 2000"></div>
+      <div class="form-group"><label>कितने गाँव तक Service देते हैं?</label><input id="vendorArea" required placeholder="गाँवों के नाम या दूरी"></div>
+      <button class="submit-btn" type="submit">Registration Request भेजें</button>
+      <p class="note">यह Demo Registration है। आपकी जानकारी इसी Browser में सेव होगी।</p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 <script src="script.js"></script>
-  </body>
+</body>
 </html>
