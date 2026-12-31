@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apna Event - Event Booking</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f6fc;
+  color: #241638;
+}
+
+.header {
+  background: linear-gradient(135deg,#32105e,#7729a5);
+  color: white;
+  padding: 25px 20px 30px;
+  border-radius: 0 0 28px 28px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #ffd36a;
+}
+
+.location {
+  margin-top: 22px;
+  font-size: 14px;
+  color: #eadcf8;
+}
+
+.header h2 {
+  margin-top: 17px;
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.header p {
+  margin-top: 7px;
+  color: #e7d9f3;
+  font-size: 14px;
+}
+
+.search {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  outline: none;
+  border-radius: 13px;
+  font-size: 15px;
+}
+
+.container {
+  padding: 22px 17px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-title h3 {
+  font-size: 19px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.category {
+  background: white;
+  padding: 17px 5px;
+  border-radius: 17px;
+  text-align: center;
+  box-shadow: 0 3px 12px #32105e0d;
+  cursor: pointer;
+  border: 1px solid #eee8f5;
+}
+
+.category .emoji {
+  font-size: 31px;
+}
+
+.category h4 {
+  margin-top: 9px;
+  font-size: 13px;
+}
+
+.tagline {
+  background: linear-gradient(110deg,#5a2085,#a44bba);
+  color: white;
+  padding: 22px;
+  border-radius: 19px;
+  margin: 25px 0;
+}
+
+.tagline h3 {
+  font-size: 19px;
+}
+
+.tagline p {
+  font-size: 13px;
+  margin-top: 8px;
+  color: #f1e5fa;
+}
+
+.providers {
+  display: grid;
+  gap: 14px;
+}
+
+.provider {
+  background: white;
+  padding: 16px;
+  border-radius: 17px;
+  border: 1px solid #eee8f5;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.provider-icon {
+  width: 65px;
+  height: 65px;
+  background: #f1e7fa;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+}
+
+.provider-info {
+  flex: 1;
+}
+
+.provider-info h4 {
+  font-size: 15px;
+}
+
+.provider-info p {
+  font-size: 12px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.book {
+  background: #64268d;
+  color: white;
+  border: none;
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+  <div class="top">
+    <div class="logo">🎉 Apna <span>Event</span></div>
+    <div>🔔</div>
+  </div>
+
+  <div class="location">📍 Apna Gaon, Uttar Pradesh</div>
+
+  <h2>आपका हर Event,<br>अब होगा शानदार!</h2>
+
+  <p>अपने गाँव में ही बुक करें बेहतरीन सर्विस।</p>
+
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="🔍 DJ, Tent, Mehndi खोजें..."
+    oninput="searchServices()"
+  >
+
+</header>
+
+<main class="container">
+
+  <div class="section-title">
+    <h3>हमारी Services</h3>
+    <span>सभी देखें →</span>
+  </div>
+
+  <div class="categories">
+
+    <div class="category" onclick="choose('DJ')">
+      <div class="emoji">🎧</div>
+      <h4>DJ Booking</h4>
+    </div>
+
+    <div class="category" onclick="choose('Tent')">
+      <div class="emoji">⛺</div>
+      <h4>Tent House</h4>
+    </div>
+
+    <div class="category" onclick="choose('Mehndi')">
+      <div class="emoji">🌿</div>
+      <h4>Mehndi</h4>
+    </div>
+
+  </div>
+
+  <div class="tagline">
+    <h3>आपका कार्यक्रम, हमारी जिम्मेदारी ❤️</h3>
+    <p>अपने आसपास के भरोसेमंद Service Providers खोजें और आसानी से Booking करें।</p>
+  </div>
+
+  <div class="section-title">
+    <h3>लोकप्रिय Services</h3>
+  </div>
+
+  <div class="providers" id="providers">
+
+    <div class="provider" data-name="DJ Sound">
+      <div class="provider-icon">🎧</div>
+      <div class="provider-info">
+        <h4>DJ Sound Service</h4>
+        <p>⭐ 4.8 | DJ और Sound</p>
+      </div>
+      <button class="book" onclick="book('DJ Sound')">Book</button>
+    </div>
+
+    <div class="provider" data-name="Tent House">
+      <div class="provider-icon">⛺</div>
+      <div class="provider-info">
+        <h4>Royal Tent House</h4>
+        <p>⭐ 4.7 | Tent और Decoration</p>
+      </div>
+      <button class="book" onclick="book('Tent House')">Book</button>
+    </div>
+
+    <div class="provider" data-name="Mehndi Artist">
+      <div class="provider-icon">🌿</div>
+      <div class="provider-info">
+        <h4>Mehndi Artist</h4>
+        <p>⭐ 4.9 | Bridal Mehndi</p>
+      </div>
+      <button class="book" onclick="book('Mehndi Artist')">Book</button>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  © 2026 Apna Event ❤️<br><br>
+  आपके गाँव का अपना Event Booking Platform
+</footer>
+
+<script>
+
+function choose(service) {
+  document.getElementById("search").value = service;
+  searchServices();
+}
+
+function searchServices() {
+  let value = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".provider").forEach(item => {
+    item.style.display =
+      item.innerText.toLowerCase().includes(value)
+      ? "flex" : "none";
+  });
+}
+
+function book(service) {
+  alert(service + " की Booking जल्द शुरू होगी!");
+}
+
+</script>
+
+</body>
+</html>
