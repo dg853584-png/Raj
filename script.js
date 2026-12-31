@@ -1,198 +1,204 @@
 
-function showMessage(message) {
-  let toast = document.getElementById("apnaToast");
+"use strict";
 
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.id = "apnaToast";
-    toast.style.cssText =
-      "position:fixed;bottom:25px;left:5%;width:90%;" +
-      "background:#32105e;color:white;padding:16px;" +
-      "border-radius:14px;text-align:center;z-index:99999;" +
-      "font-size:16px;box-shadow:0 5px 25px #0003";
-    document.body.appendChild(toast);
-  }
+let selectedCategory = "All";
 
-  toast.textContent = message;
-  toast.style.display = "block";
+function chooseCategory(category, button) {
+  selectedCategory = category;
 
-  clearTimeout(window.apnaToastTimer);
-  window.apnaToastTimer = setTimeout(() => {
-    toast.style.display = "none";
-  }, 2500);
-}
-
-// Service selection
-function choose(service) {
-  const search = document.getElementById("search");
-
-  if (search) {
-    search.value =
-      service === "All" ? "" :
-      service === "DJ Booking" ? "DJ" :
-      service === "Tent House" ? "Tent" :
-      service === "Mehndi" ? "Mehndi" : service;
-  }
-
-  searchServices();
-
-  const providers = document.getElementById("providers");
-  if (providers) {
-    providers.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  }
-}
-
-// Search services
-function searchServices() {
-  const search = document.getElementById("search");
-  if (!search) return;
-
-  const value = search.value.trim().toLowerCase();
-  const cards = document.querySelectorAll(".provider");
-
-  let count = 0;
-
-  cards.forEach(card => {
-    const text = (
-      (card.dataset.name || "") + " " +
-      card.innerText
-    ).toLowerCase();
-
-    const visible = text.includes(value);
-    card.style.display = visible ? "flex" : "none";
-
-    if (visible) count++;
+  // Sabhi category buttons se purana selected border hatao
+  document.querySelectorAll(".category").forEach(function (item) {
+    item.classList.remove("active");
   });
 
-  let empty = document.getElementById("apnaEmpty");
-
-  if (count === 0) {
-    if (!empty) {
-      empty = document.createElement("p");
-      empty.id = "apnaEmpty";
-      empty.style.cssText =
-        "padding:25px;text-align:center;color:#777";
-      empty.textContent = "अभी यह Service उपलब्ध नहीं है।";
-      document.getElementById("providers")?.appendChild(empty);
-    }
+  // Sirf click kiye hue button par blue border lagao
+  if (button) {
+    button.classList.add("active");
   } else {
-    empty?.remove();
+    const selectedButton = document.querySelector(
+      '.category[data-category="' + category + '"]'
+    );
+    if (selectedButton) selectedButton.classList.add("active");
+  }
+
+  filterProviders();
+}
+
+function filterProviders() {
+  const searchInput = document.getElementById("searchInput");
+  const searchText = searchInput ? searchInput.value.trim().toLowerCase() : "";
+  const providers = document.querySelectorAll(".provider");
+  let visibleCount = 0;
+
+  providers.forEach(function (provider) {
+    const category = provider.dataset.category;
+    const text = provider.textContent.toLowerCase();
+
+    const categoryMatch =
+      selectedCategory === "All" || category === selectedCategory;
+
+    const searchMatch = text.includes(searchText);
+    const show = categoryMatch && searchMatch;
+
+    provider.style.display = show ? "" : "none";
+
+    if (show) visibleCount++;
+  });
+
+  let emptyMessage = document.getElementById("noResults");
+
+  if (visibleCount === 0) {
+    if (!emptyMessage) {
+      emptyMessage = document.createElement("div");
+      emptyMessage.id = "noResults";
+      emptyMessage.className = "empty";
+      emptyMessage.textContent =
+        "Maaf kijiye, is category mein koi service nahi mili.";
+      document.getElementById("providers").appendChild(emptyMessage);
+    }
+  } else if (emptyMessage) {
+    emptyMessage.remove();
   }
 }
 
-// Booking popup
-function book(service) {
-  document.getElementById("apnaBookingModal")?.remove();
+function openBooking(provider, service) {
+  document.getElementById("bookingProvider").value = provider;
+  document.getElementById("bookingService").value = service;
+  document.getElementById("bookingModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
 
-  const modal = document.createElement("div");
-  modal.id = "apnaBookingModal";
+function openVendor() {
+  document.getElementById("vendorModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
 
-  modal.style.cssText =
-    "position:fixed;inset:0;background:#160c20cc;" +
-    "display:flex;align-items:center;justify-content:center;" +
-    "z-index:99998;padding:15px;";
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.remove("show");
 
-  modal.innerHTML = `
-    <div style="background:white;color:#25143b;width:100%;
-    max-width:420px;border-radius:22px;padding:24px;
-    max-height:90vh;overflow:auto;">
+  if (!document.querySelector(".modal.show")) {
+    document.body.style.overflow = "";
+  }
+}
 
-      <div style="display:flex;justify-content:space-between;
-      align-items:center;">
-        <h2 style="margin:0;color:#57218a;">Booking करें</h2>
-        <button type="button" id="apnaClose"
-        style="border:0;background:#eee;border-radius:50%;
-        padding:9px 13px;font-size:20px;">×</button>
-      </div>
+function modalBackdrop(event, id) {
+  if (event.target.id === id) {
+    closeModal(id);
+  }
+}
 
-      <p style="color:#777;">Service: ${service}</p>
+function scrollToSection(id) {
+  const section = document.getElementById(id);
+  if (section) section.scrollIntoView({ behavior: "smooth" });
+}
 
-      <form id="apnaBookingForm">
-        <label>आपका नाम</label>
-        <input name="name" required placeholder="अपना नाम लिखें"
-        style="width:100%;padding:13px;margin:8px 0 15px;
-        border:1px solid #ddd;border-radius:10px;">
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
 
-        <label>मोबाइल नंबर</label>
-        <input name="mobile" required type="tel"
-        pattern="[6-9][0-9]{9}" maxlength="10"
-        placeholder="10 अंकों का नंबर"
-        style="width:100%;padding:13px;margin:8px 0 15px;
-        border:1px solid #ddd;border-radius:10px;">
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(function () {
+    toast.classList.remove("show");
+  }, 3000);
+}
 
-        <label>गाँव का नाम</label>
-        <input name="village" required placeholder="अपना गाँव"
-        style="width:100%;padding:13px;margin:8px 0 15px;
-        border:1px solid #ddd;border-radius:10px;">
+function getSavedData(key) {
+  try {
+    const data = localStorage.getItem(key);
+    return data ? JSON.parse(data) : [];
+  } catch (error) {
+    return [];
+  }
+}
 
-        <label>कार्यक्रम की तारीख</label>
-        <input name="date" required type="date"
-        style="width:100%;padding:13px;margin:8px 0 20px;
-        border:1px solid #ddd;border-radius:10px;">
+function saveData(key, record) {
+  const records = getSavedData(key);
+  records.push(record);
+  localStorage.setItem(key, JSON.stringify(records));
+}
 
-        <button type="submit"
-        style="width:100%;padding:15px;background:#7027a5;
-        color:white;border:0;border-radius:12px;
-        font-size:17px;font-weight:bold;">
-          Booking Request भेजें
-        </button>
-      </form>
-    </div>
-  `;
+document.addEventListener("DOMContentLoaded", function () {
+  // Event date mein aaj se pehle ki date select nahi hogi
+  const dateInput = document.getElementById("eventDate");
+  if (dateInput) {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    dateInput.min = year + "-" + month + "-" + day;
+  }
 
-  document.body.appendChild(modal);
+  // Booking form
+  const bookingForm = document.getElementById("bookingForm");
 
-  const date = modal.querySelector('[name="date"]');
-  date.min = new Date().toISOString().split("T")[0];
-
-  modal.querySelector("#apnaClose").onclick = () => modal.remove();
-
-  modal.onclick = event => {
-    if (event.target === modal) modal.remove();
-  };
-
-  modal.querySelector("#apnaBookingForm").onsubmit = event => {
+  bookingForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const data = Object.fromEntries(new FormData(event.target));
+    if (!bookingForm.reportValidity()) return;
 
+    const formData = new FormData(bookingForm);
     const booking = {
-      ...data,
-      service,
-      id: "APNA-" + Date.now(),
-      status: "Pending",
+      provider: document.getElementById("bookingProvider").value,
+      service: document.getElementById("bookingService").value,
+      customerName: formData.get("customerName").trim(),
+      customerMobile: formData.get("customerMobile").trim(),
+      customerVillage: formData.get("customerVillage").trim(),
+      eventDate: formData.get("eventDate"),
+      eventAddress: formData.get("eventAddress").trim(),
+      eventNotes: formData.get("eventNotes").trim(),
       createdAt: new Date().toISOString()
     };
 
     try {
-      const old = JSON.parse(
-        localStorage.getItem("apnaEventBookings") || "[]"
-      );
-
-      if (!Array.isArray(old)) throw new Error("Invalid data");
-
-      old.push(booking);
-      localStorage.setItem(
-        "apnaEventBookings",
-        JSON.stringify(old)
-      );
-
-      modal.remove();
-      showMessage("आपकी Booking Request सेव हो गई ❤️");
-    } catch {
-      showMessage("Booking सेव नहीं हुई। दोबारा कोशिश करें।");
+      saveData("apnaEventBookings", booking);
+      bookingForm.reset();
+      closeModal("bookingModal");
+      showToast("Booking request is browser mein save ho gayi!");
+    } catch (error) {
+      showToast("Booking save nahi ho payi. Browser storage check karein.");
     }
-  };
-};
+  });
 
-// Search typing
-document.addEventListener("DOMContentLoaded", () => {
-  const search = document.getElementById("search");
+  // Vendor registration form
+  const vendorForm = document.getElementById("vendorForm");
 
-  if (search) {
-    search.addEventListener("input", searchServices);
-  }
+  vendorForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!vendorForm.reportValidity()) return;
+
+    const formData = new FormData(vendorForm);
+    const vendor = {
+      vendorName: formData.get("vendorName").trim(),
+      vendorMobile: formData.get("vendorMobile").trim(),
+      vendorVillage: formData.get("vendorVillage").trim(),
+      vendorService: formData.get("vendorService"),
+      vendorPrice: formData.get("vendorPrice"),
+      vendorArea: formData.get("vendorArea").trim(),
+      createdAt: new Date().toISOString()
+    };
+
+    try {
+      saveData("apnaEventVendors", vendor);
+      vendorForm.reset();
+      closeModal("vendorModal");
+      showToast("Vendor details browser mein save ho gayi!");
+    } catch (error) {
+      showToast("Details save nahi hui. Browser storage check karein.");
+    }
+  });
+
+  // Escape button se modal band hoga
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      document.querySelectorAll(".modal.show").forEach(function (modal) {
+        closeModal(modal.id);
+      });
+    }
+  });
+
+  // Starting par All Services selected rahega
+  chooseCategory("All");
 });
